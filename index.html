@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+  
+</head>  
+<body class="font-[itim]">
+
+  <div class="container mx-auto">
+    <div class="flex justify-center items-center min-h-screen">
+      <div class="grid grid-cols-2 gap-4 w-full max-w-5xl m-4">
+        
+        <!-- Food menu -->
+        <div class="flex flex-col gap-4 border rounded-lg p-4">
+          <h1 class="text-2xl"><i class="fa-solid fa-list"></i> รายการอาหารทั้งหมด</h1>
+          <div id="food-list" class="flex flex-col gap-4">
+            <!-- Food menu from script.js -->
+          </div>
+        </div>
+
+        <!-- Cart items -->
+        <div class="flex flex-col gap-4 border rounded-lg p-4">
+          <h1 class="text-2xl"><i class="fa-solid fa-cart-shopping"></i> ตะกร้าสินค้า</h1>
+          <div id="cart-list">
+            <!-- Cart items from script.js -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
