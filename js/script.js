@@ -114,6 +114,8 @@ function displayCarts() {
   }
 
   cartItems.forEach(({ item, qty }) => {
+    const subtotal = item.price * qty;
+
     const itemCartListEl = document.createElement("div");
     itemCartListEl.innerHTML = `
     <div class="border flex flex-col rounded-md gap-4 p-4">
@@ -123,8 +125,11 @@ function displayCarts() {
         </div>
         <div class="px-4">
           <h1>${item.name}</h1>
-          <p class="text-sm">${item.price} บาท</p>
-          <p class="text-sm text-gray-600">จำนวน: ${qty}</p>
+          <p class="text-sm">ราคา: ${item.price} บาท</p>
+          <p class="text-sm">จำนวน: ${qty}</p>
+          <p class="text-sm font-bold text-green-600">
+            รวมย่อย: ${subtotal} บาท
+          </p>
         </div>
       </div>
       <div class="flex gap-4">
@@ -144,9 +149,28 @@ function displayCarts() {
   summary.innerHTML = `
     <hr class="my-4">
 
-    <h1 class="text-xl font-bold">
-      รวมทั้งหมด: ${getTotalPrice()} บาท
-    </h1>
+    <div class="space-y-2 text-lg">
+      <p class="flex justify-between">
+        <span>จำนวนรายการ:</span>
+        <span class="font-bold text-blue-600">
+          ${getTotalItems()} รายการ
+        </span>
+      </p>
+
+      <p class="flex justify-between">
+        <span>จำนวนชิ้นทั้งหมด:</span>
+        <span class="font-bold text-blue-600">
+          ${getTotalQty()} ชิ้น
+        </span>
+      </p>
+
+      <p class="flex justify-between text-xl font-bold text-green-700">
+        <span>ยอดรวมทั้งหมด:</span>
+        <span>
+          ${getTotalPrice()} บาท
+        </span>
+      </p>
+    </div>
 
     <div class="flex flex-col gap-4 mt-4">
       <button class="pay w-full text-white bg-green-500 hover:bg-green-700 rounded-lg py-2">
@@ -170,6 +194,16 @@ function displayCarts() {
 function getTotalPrice() {
   return cartItems.reduce((sum, ci) => {
     return sum + ci.item.price * ci.qty;
+  }, 0);
+}
+
+function getTotalItems() {
+  return cartItems.length;
+}
+
+function getTotalQty() {
+  return cartItems.reduce((sum, ci) => {
+    return sum + ci.qty;
   }, 0);
 }
 
