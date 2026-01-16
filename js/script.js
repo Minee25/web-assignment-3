@@ -192,9 +192,13 @@ function displayCarts() {
 }
 
 function getTotalPrice() {
-  return cartItems.reduce((sum, ci) => {
-    return sum + ci.item.price * ci.qty;
-  }, 0);
+  let totalPrice = 0;
+  
+  cartItems.forEach(ci => {
+    totalPrice += ci.item.price * ci.qty;
+  });
+
+  return totalPrice;
 }
 
 function getTotalItems() {
@@ -202,9 +206,13 @@ function getTotalItems() {
 }
 
 function getTotalQty() {
-  return cartItems.reduce((sum, ci) => {
-    return sum + ci.qty;
-  }, 0);
+  let totalQty = 0;
+
+  cartItems.forEach(ci => {
+    totalQty += ci.qty;
+  });
+
+  return totalQty;
 }
 
 function clearCart() {
